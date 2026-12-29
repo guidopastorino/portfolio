@@ -1,285 +1,410 @@
 import {
-  ArrowRightIcon,
-  BriefcaseIcon,
-  FolderGit2Icon,
-  GlobeIcon,
+  ArrowUpRightIcon,
+  DownloadIcon,
+  MailIcon,
   MapPinIcon,
-  MusicIcon,
   PhoneIcon,
 } from "lucide-react";
+import Image from "next/image";
+import type { ReactNode } from "react";
 
 import { AiChatShell } from "@/components/ai-chat/ai-chat-shell";
-import { SectionLabel } from "@/components/home/section-label";
+import { ContextFlow } from "@/components/home/context-flow";
+import { SectionHeading } from "@/components/home/section-heading";
+import { StackList } from "@/components/home/stack-list";
 import { GitHubIcon, LinkedInIcon } from "@/components/icons";
 import { SiteHeader } from "@/components/site-header";
 import { TrackedAnchor } from "@/components/tracked-anchor";
-import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { experience, projects, siteConfig, skillGroups } from "@/lib/portfolio";
 import { cn } from "@/lib/utils";
 
-const projectIcons = [BriefcaseIcon, MusicIcon, FolderGit2Icon] as const;
+const [featuredProject, ...otherProjects] = projects;
+
+const largeButton = "h-10 px-4 text-sm";
+
+function ExternalLink({
+  href,
+  linkId,
+  location,
+  className,
+  children,
+}: {
+  href: string;
+  linkId: string;
+  location: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <TrackedAnchor
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      event="external_link_click"
+      eventParams={{ link_id: linkId, location }}
+      className={cn(
+        "inline-flex items-center gap-1.5 underline-offset-4 hover:underline",
+        className,
+      )}
+    >
+      {children}
+    </TrackedAnchor>
+  );
+}
+
+function Highlights({ items }: { items: readonly string[] }) {
+  return (
+    <ul className="space-y-3 text-sm leading-relaxed text-muted-foreground">
+      {items.map((item) => (
+        <li key={item} className="flex gap-3">
+          <span
+            aria-hidden="true"
+            className="mt-2.5 h-px w-3 shrink-0 bg-foreground/40"
+          />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Hero() {
+  return (
+    <section id="about" className="relative scroll-mt-14">
+      <div
+        aria-hidden="true"
+        className="hero-grid pointer-events-none absolute inset-0 -z-10"
+      />
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 @4xl:grid-cols-[1.25fr_1fr] @4xl:gap-16 @4xl:py-28">
+        <div>
+          <h1 className="text-5xl font-semibold tracking-tighter text-balance @2xl:text-7xl">
+            {siteConfig.name}
+          </h1>
+          <p className="mt-4 text-lg text-balance text-foreground/80 @2xl:text-xl">
+            {siteConfig.title}, {siteConfig.focus}
+          </p>
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-pretty text-muted-foreground">
+            {siteConfig.bio}
+          </p>
+          <div className="mt-8 flex flex-wrap gap-2.5">
+            <a href="#projects" className={cn(buttonVariants(), largeButton)}>
+              View projects
+            </a>
+            <TrackedAnchor
+              href={siteConfig.resumeUrl}
+              download
+              event="resume_download"
+              eventParams={{ location: "about" }}
+              className={cn(
+                buttonVariants({ variant: "outline" }),
+                largeButton,
+              )}
+            >
+              <DownloadIcon data-icon="inline-start" />
+              Resume
+            </TrackedAnchor>
+          </div>
+          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5">
+              <MapPinIcon aria-hidden="true" className="size-4" />
+              {siteConfig.location}
+            </span>
+            <ExternalLink
+              href={siteConfig.github}
+              linkId="github"
+              location="about"
+              className="hover:text-foreground"
+            >
+              <GitHubIcon className="size-4" />
+              GitHub
+            </ExternalLink>
+            <ExternalLink
+              href={siteConfig.linkedin}
+              linkId="linkedin"
+              location="about"
+              className="hover:text-foreground"
+            >
+              <LinkedInIcon className="size-4" />
+              LinkedIn
+            </ExternalLink>
+          </div>
+        </div>
+        <ContextFlow />
+      </div>
+    </section>
+  );
+}
+
+function Experience() {
+  return (
+    <section id="experience" className="scroll-mt-24 space-y-8">
+      <SectionHeading>Experience</SectionHeading>
+      <div className="grid gap-x-16 gap-y-4 @3xl:grid-cols-[1fr_1.25fr]">
+        <div>
+          <h3 className="text-lg font-semibold">
+            {experience.role} at{" "}
+            <ExternalLink
+              href={experience.href}
+              linkId={experience.company}
+              location="experience"
+              className="underline decoration-foreground/30 hover:decoration-foreground"
+            >
+              {experience.company}
+            </ExternalLink>
+          </h3>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {experience.period}
+            <br />
+            {experience.location}, {experience.type.toLowerCase()}
+          </p>
+        </div>
+        <p className="text-base leading-relaxed text-pretty text-muted-foreground">
+          {experience.summary}
+        </p>
+      </div>
+      <div className="grid gap-px border bg-border @3xl:grid-cols-2">
+        {experience.products.map((product) => (
+          <article
+            key={product.name}
+            className="flex flex-col gap-6 bg-card p-5 sm:p-7"
+          >
+            <div>
+              <h4 className="text-xl font-semibold tracking-tight">
+                {product.href ? (
+                  <ExternalLink
+                    href={product.href}
+                    linkId={product.name}
+                    location="experience"
+                  >
+                    {product.name}
+                    <ArrowUpRightIcon
+                      aria-hidden="true"
+                      className="size-4 text-muted-foreground"
+                    />
+                  </ExternalLink>
+                ) : (
+                  product.name
+                )}
+              </h4>
+              <p className="mt-2 text-sm leading-relaxed text-pretty">
+                {product.tagline}
+              </p>
+            </div>
+            <Highlights items={product.highlights} />
+            <div className="mt-auto">
+              <StackList items={product.stack} />
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+type Project = (typeof projects)[number];
+
+function ProjectLinks({ project }: { project: Project }) {
+  if (!project.liveUrl && !project.repoUrl) return null;
+
+  return (
+    <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+      {project.liveUrl ? (
+        <ExternalLink
+          href={project.liveUrl}
+          linkId={project.title}
+          location="projects"
+        >
+          Visit site
+          <ArrowUpRightIcon aria-hidden="true" className="size-4" />
+        </ExternalLink>
+      ) : null}
+      {project.repoUrl ? (
+        <ExternalLink
+          href={project.repoUrl}
+          linkId={`${project.title} repo`}
+          location="projects"
+        >
+          <GitHubIcon className="size-4" />
+          View code
+        </ExternalLink>
+      ) : null}
+    </div>
+  );
+}
+
+function Projects() {
+  return (
+    <section id="projects" className="scroll-mt-24 space-y-8">
+      <SectionHeading
+        action={
+          <ExternalLink
+            href={siteConfig.github}
+            linkId="github"
+            location="projects"
+            className="shrink-0 text-sm text-muted-foreground hover:text-foreground"
+          >
+            More on GitHub
+            <ArrowUpRightIcon aria-hidden="true" className="size-4" />
+          </ExternalLink>
+        }
+      >
+        Projects
+      </SectionHeading>
+
+      <article className="border bg-card">
+        {featuredProject.image ? (
+          <Image
+            {...featuredProject.image}
+            alt={featuredProject.image.alt}
+            sizes="(min-width: 1152px) 1104px, 100vw"
+            className="h-auto w-full border-b"
+          />
+        ) : null}
+        <div className="grid gap-x-16 gap-y-6 p-5 sm:p-7 @3xl:grid-cols-[1fr_1.25fr]">
+          <div className="space-y-5">
+            <div>
+              <h3 className="text-3xl font-semibold tracking-tight">
+                {featuredProject.title}
+              </h3>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {featuredProject.kind}
+              </p>
+            </div>
+            <p className="text-base leading-relaxed text-pretty">
+              {featuredProject.description}
+            </p>
+            <ProjectLinks project={featuredProject} />
+          </div>
+          <div className="space-y-6">
+            {featuredProject.highlights ? (
+              <Highlights items={featuredProject.highlights} />
+            ) : null}
+            <StackList items={featuredProject.stack} />
+          </div>
+        </div>
+      </article>
+
+      <div className="grid gap-4 @3xl:grid-cols-2">
+        {otherProjects.map((project) => (
+          <article
+            key={project.title}
+            className="flex flex-col gap-5 border bg-card p-5 sm:p-7"
+          >
+            <div>
+              <h3 className="text-xl font-semibold tracking-tight">
+                {project.title}
+              </h3>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {project.kind}
+              </p>
+            </div>
+            <p className="text-sm leading-relaxed text-pretty text-muted-foreground">
+              {project.description}
+            </p>
+            <div className="mt-auto space-y-5">
+              <StackList items={project.stack} />
+              <ProjectLinks project={project} />
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Skills() {
+  return (
+    <section id="skills" className="scroll-mt-24 space-y-8">
+      <SectionHeading>Skills</SectionHeading>
+      <dl className="border-b">
+        {skillGroups.map((group) => (
+          <div
+            key={group.title}
+            className="grid gap-x-16 gap-y-2 border-t py-4 @2xl:grid-cols-[11rem_1fr]"
+          >
+            <dt className="text-sm font-semibold">{group.title}</dt>
+            <dd>
+              <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-muted-foreground">
+                {group.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+function Contact() {
+  return (
+    <section
+      id="contact"
+      className="scroll-mt-24 bg-foreground px-5 py-12 text-background sm:px-10 sm:py-16"
+    >
+      <h2 className="text-3xl font-semibold tracking-tight text-balance @2xl:text-5xl">
+        Let&apos;s work together
+      </h2>
+      <p className="mt-4 max-w-md text-base leading-relaxed opacity-70">
+        Have a project in mind or just want to say hi? Write to me and
+        let&apos;s talk.
+      </p>
+      <TrackedAnchor
+        href={`mailto:${siteConfig.email}`}
+        event="contact_click"
+        eventParams={{ link_id: "email", location: "contact" }}
+        className="mt-8 inline-flex max-w-full items-center gap-2.5 text-base font-medium underline decoration-background/40 underline-offset-4 transition-colors hover:decoration-background @2xl:text-xl"
+      >
+        <MailIcon aria-hidden="true" className="size-5 shrink-0" />
+        <span className="min-w-0 break-words">{siteConfig.email}</span>
+      </TrackedAnchor>
+      <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+        <ExternalLink
+          href={siteConfig.linkedin}
+          linkId="linkedin"
+          location="contact"
+        >
+          <LinkedInIcon className="size-4" />
+          LinkedIn
+        </ExternalLink>
+        <ExternalLink
+          href={siteConfig.github}
+          linkId="github"
+          location="contact"
+        >
+          <GitHubIcon className="size-4" />
+          GitHub
+        </ExternalLink>
+        <a
+          href={siteConfig.phoneHref}
+          className="inline-flex items-center gap-1.5 underline-offset-4 hover:underline"
+        >
+          <PhoneIcon aria-hidden="true" className="size-4" />
+          {siteConfig.phone}
+        </a>
+      </div>
+    </section>
+  );
+}
 
 export function HomePage() {
   return (
     <AiChatShell header={<SiteHeader />}>
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 py-6 sm:px-6 sm:py-8">
-        <section id="about" className="scroll-mt-20">
-          <Card className="justify-between py-0">
-            <CardHeader className="gap-4 pt-5">
-              <SectionLabel>{"// About Me"}</SectionLabel>
-              <div className="space-y-2">
-                <CardTitle className="font-sans text-2xl font-semibold tracking-tight sm:text-3xl">
-                  Hi, I&apos;m {siteConfig.name}
-                </CardTitle>
-                <CardDescription className="text-sm text-foreground/80">
-                  {siteConfig.title}
-                </CardDescription>
-              </div>
-              <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
-                {siteConfig.bio}
-              </p>
-              <div className="flex flex-wrap gap-2 pt-1">
-                <a
-                  href="#projects"
-                  className={buttonVariants({ size: "default" })}
-                >
-                  View Projects
-                </a>
-                <a
-                  href="#contact"
-                  className={buttonVariants({
-                    variant: "outline",
-                    size: "default",
-                  })}
-                >
-                  Contact Me
-                </a>
-              </div>
-            </CardHeader>
-            <CardFooter className="flex flex-wrap gap-x-4 gap-y-2 text-muted-foreground">
-              <span className="inline-flex items-center gap-1.5">
-                <MapPinIcon className="size-3.5" />
-                {siteConfig.location}
-              </span>
-              <a
-                href={siteConfig.phoneHref}
-                className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
-              >
-                <PhoneIcon className="size-3.5" />
-                {siteConfig.phone}
-              </a>
-              <TrackedAnchor
-                href={siteConfig.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                event="external_link_click"
-                eventParams={{ link_id: "github", location: "about" }}
-                className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
-              >
-                <GlobeIcon className="size-3.5" />
-                github.com/guidopastorino
-              </TrackedAnchor>
-            </CardFooter>
-          </Card>
-        </section>
-
-        <section className="grid gap-4 lg:grid-cols-3">
-          <Card id="experience" className="scroll-mt-20 py-0 lg:col-span-2">
-            <CardHeader className="pt-5">
-              <div className="flex items-center justify-between gap-2">
-                <SectionLabel>{"// Experience"}</SectionLabel>
-                <span className="text-[11px] text-muted-foreground">
-                  {experience.period}
-                </span>
-              </div>
-              <CardTitle className="font-sans text-base font-semibold">
-                {experience.role}
-              </CardTitle>
-              <CardDescription>
-                {experience.company} · {experience.location}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-3 pb-5">
-              <ul className="space-y-2.5 text-xs leading-relaxed text-muted-foreground">
-                {experience.highlights.map((item) => {
-                  const key = typeof item === "string" ? item : item.link.href;
-                  return (
-                    <li key={key} className="flex gap-2">
-                      <span className="mt-1.5 size-1 shrink-0 rounded-full bg-foreground/40" />
-                      <span>
-                        {typeof item === "string" ? (
-                          item
-                        ) : (
-                          <>
-                            {item.before}
-                            <TrackedAnchor
-                              href={item.link.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              event="external_link_click"
-                              eventParams={{
-                                link_id: item.link.label,
-                                location: "experience",
-                              }}
-                              className="text-foreground underline-offset-2 transition-colors hover:underline"
-                            >
-                              {item.link.label}
-                            </TrackedAnchor>
-                            {item.after}
-                          </>
-                        )}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-              <div className="flex flex-wrap gap-2 pt-1">
-                {experience.stack.map((tech) => (
-                  <Badge key={tech} variant="outline">
-                    {tech}
-                  </Badge>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card id="skills" className="scroll-mt-20 py-0">
-            <CardHeader className="pt-5">
-              <SectionLabel>{"// Skills & AI Tools"}</SectionLabel>
-            </CardHeader>
-            <CardContent className="space-y-4 pb-5">
-              {skillGroups.map((group) => (
-                <div key={group.title} className="space-y-2">
-                  <p className="text-[11px] font-medium text-foreground">
-                    {group.title}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {group.items.map((item) => (
-                      <Badge key={item} variant="outline">
-                        {item}
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </CardContent>
-          </Card>
-        </section>
-
-        <section id="projects" className="scroll-mt-20 space-y-3">
-          <div className="flex items-center justify-between gap-3 px-1">
-            <SectionLabel>{"// Featured Projects"}</SectionLabel>
-            <TrackedAnchor
-              href={siteConfig.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              event="external_link_click"
-              eventParams={{ link_id: "github", location: "projects" }}
-              className="inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
-            >
-              View all projects
-              <ArrowRightIcon className="size-3" />
-            </TrackedAnchor>
-          </div>
-
-          <div className="grid gap-4 md:grid-cols-3">
-            {projects.map((project, index) => {
-              const Icon = projectIcons[index] ?? FolderGit2Icon;
-              return (
-                <Card key={project.title} className="py-0">
-                  <CardHeader className="gap-3 pt-5">
-                    <div className="flex size-8 items-center justify-center border bg-muted/50">
-                      <Icon className="size-4" />
-                    </div>
-                    <div className="space-y-1.5">
-                      <CardTitle className="font-sans text-sm font-semibold">
-                        {project.title}
-                      </CardTitle>
-                      <CardDescription className="line-clamp-3 text-xs leading-relaxed">
-                        {project.description}
-                      </CardDescription>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {project.stack.map((tech) => (
-                        <Badge key={tech} variant="secondary">
-                          {tech}
-                        </Badge>
-                      ))}
-                    </div>
-                  </CardHeader>
-                  <CardFooter className="mt-auto justify-end gap-2">
-                    <TrackedAnchor
-                      href={project.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      event="external_link_click"
-                      eventParams={{
-                        link_id: project.title,
-                        location: "projects",
-                      }}
-                      className="inline-flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
-                    >
-                      <GitHubIcon className="size-3.5" />
-                      View Repo
-                      <ArrowRightIcon className="size-3" />
-                    </TrackedAnchor>
-                  </CardFooter>
-                </Card>
-              );
-            })}
-          </div>
-        </section>
-
-        <section id="contact" className="scroll-mt-20">
-          <Card className="py-0">
-            <CardHeader className="gap-3 pt-5 sm:flex-row sm:items-end sm:justify-between">
-              <div className="space-y-2">
-                <SectionLabel>{"// Let's Connect"}</SectionLabel>
-                <CardTitle className="max-w-md font-sans text-base font-medium leading-relaxed text-muted-foreground">
-                  Interested in working together or just want to say hi? Reach
-                  out and let&apos;s talk.
-                </CardTitle>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                <a
-                  href={siteConfig.phoneHref}
-                  className={cn(buttonVariants({ size: "lg" }), "min-w-36")}
-                >
-                  <PhoneIcon data-icon="inline-start" />
-                  Call Me
-                </a>
-                <TrackedAnchor
-                  href={siteConfig.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  event="external_link_click"
-                  eventParams={{ link_id: "linkedin", location: "contact" }}
-                  className={cn(
-                    buttonVariants({ variant: "outline", size: "lg" }),
-                    "min-w-36",
-                  )}
-                >
-                  <LinkedInIcon className="size-4" data-icon="inline-start" />
-                  LinkedIn
-                </TrackedAnchor>
-              </div>
-            </CardHeader>
-            <CardFooter className="justify-center py-4 text-[11px] text-muted-foreground">
-              © {new Date().getFullYear()} {siteConfig.name}. All rights
-              reserved.
-            </CardFooter>
-          </Card>
-        </section>
+      {/* Container queries keep the layout right when the chat panel is open. */}
+      <main className="@container isolate">
+        <Hero />
+        <div className="mx-auto max-w-6xl space-y-24 px-4 pt-8 pb-16 sm:px-6 @4xl:space-y-32">
+          <Experience />
+          <Projects />
+          <Skills />
+          <Contact />
+        </div>
       </main>
+      <footer className="mx-auto max-w-6xl px-4 pb-8 text-sm text-muted-foreground sm:px-6">
+        © {new Date().getFullYear()} {siteConfig.name}
+      </footer>
     </AiChatShell>
   );
 }
