@@ -1,10 +1,10 @@
 import {
   ArrowRightIcon,
+  BotMessageSquareIcon,
   BriefcaseIcon,
   FolderGit2Icon,
   GlobeIcon,
   MapPinIcon,
-  MusicIcon,
   PhoneIcon,
 } from "lucide-react";
 
@@ -26,7 +26,11 @@ import {
 import { experience, projects, siteConfig, skillGroups } from "@/lib/portfolio";
 import { cn } from "@/lib/utils";
 
-const projectIcons = [BriefcaseIcon, MusicIcon, FolderGit2Icon] as const;
+const projectIcons = [
+  BotMessageSquareIcon,
+  BriefcaseIcon,
+  FolderGit2Icon,
+] as const;
 
 export function HomePage() {
   return (
@@ -202,23 +206,42 @@ export function HomePage() {
                       ))}
                     </div>
                   </CardHeader>
-                  <CardFooter className="mt-auto justify-end gap-2">
-                    <TrackedAnchor
-                      href={project.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      event="external_link_click"
-                      eventParams={{
-                        link_id: project.title,
-                        location: "projects",
-                      }}
-                      className="inline-flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
-                    >
-                      <GitHubIcon className="size-3.5" />
-                      View Repo
-                      <ArrowRightIcon className="size-3" />
-                    </TrackedAnchor>
-                  </CardFooter>
+                  {project.liveUrl || project.repoUrl ? (
+                    <CardFooter className="mt-auto justify-end gap-4">
+                      {project.repoUrl ? (
+                        <TrackedAnchor
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          event="external_link_click"
+                          eventParams={{
+                            link_id: `${project.title} repo`,
+                            location: "projects",
+                          }}
+                          className="inline-flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
+                        >
+                          <GitHubIcon className="size-3.5" />
+                          View Repo
+                        </TrackedAnchor>
+                      ) : null}
+                      {project.liveUrl ? (
+                        <TrackedAnchor
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          event="external_link_click"
+                          eventParams={{
+                            link_id: project.title,
+                            location: "projects",
+                          }}
+                          className="inline-flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
+                        >
+                          Visit Site
+                          <ArrowRightIcon className="size-3" />
+                        </TrackedAnchor>
+                      ) : null}
+                    </CardFooter>
+                  ) : null}
                 </Card>
               );
             })}

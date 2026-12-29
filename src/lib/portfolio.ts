@@ -190,26 +190,63 @@ export const skillGroups = [
   },
 ] as const;
 
-export const projects = [
+type Project = {
+  title: string;
+  kind: string;
+  description: string;
+  highlights?: string[];
+  stack: string[];
+  image?: { src: string; alt: string; width: number; height: number };
+  liveUrl?: string;
+  repoUrl?: string;
+};
+
+export const projects: Project[] = [
   {
-    title: "Atlas",
+    title: "Sinapsis",
+    kind: "Personal project",
     description:
-      "Multi-tenant B2B operations portal for DevOps/SecOps/Observability capacity as a subscription service, with atomic tasks and role-based workflows.",
-    stack: ["React", "Vite", "Hono", "PostgreSQL", "Drizzle", "Better Auth"],
-    href: "https://github.com/guidopastorino",
+      "Multi-tenant platform where companies create AI customer service agents that answer from their own documents.",
+    highlights: [
+      "Built a RAG pipeline on Amazon Bedrock that merges pgvector semantic search with PostgreSQL full-text search using reciprocal rank fusion.",
+      "Added language detection and query translation, so customers get answers in the language they write in, even when the documents are in another.",
+      "Built a public streaming chat with Redis rate limiting and a dashboard to manage documents, agents and conversations.",
+    ],
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Vercel AI SDK",
+      "Amazon Bedrock",
+      "PostgreSQL + pgvector",
+      "Drizzle ORM",
+      "Redis",
+      "Better Auth",
+      "React Query",
+      "Tailwind CSS",
+      "shadcn/ui",
+    ],
+    image: {
+      src: "/projects/sinapsis.png",
+      alt: "Sinapsis home page, with a sample document and an agent answering a customer from it",
+      width: 1600,
+      height: 811,
+    },
+    liveUrl: "https://sinapsis-ai.vercel.app",
+    repoUrl: "https://github.com/guidopastorino/sinapsis",
   },
   {
-    title: "Music Data Explorer",
+    title: "Atlas",
+    kind: "Work at Orexe",
     description:
-      "Next.js SSR app that uses the Spotify API to analyze artists and songs, with Recharts visualizations and AI-generated fun facts via Gemini.",
-    stack: ["Next.js", "TypeScript", "Spotify API", "Recharts", "AI SDK"],
-    href: "https://github.com/guidopastorino",
+      "Multi-tenant B2B platform that delivers DevOps, SecOps and Observability capacity as a subscription service, with role-based workflows and atomic tasks.",
+    stack: ["React", "Vite", "Hono", "PostgreSQL", "Drizzle ORM", "Stripe"],
+    liveUrl: "https://atlas.orexe.io/",
   },
   {
     title: "University Projects",
+    kind: "Coursework",
     description:
       "Problem-solving development with efficient solutions in C and Python, focused on algorithm optimization for academic and practical challenges.",
     stack: ["C", "Python", "Algorithms"],
-    href: "https://github.com/guidopastorino",
   },
-] as const;
+];
