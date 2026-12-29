@@ -17,16 +17,20 @@ function getSiteUrl() {
 export const siteConfig = {
   name: "Guido Pastorino",
   initials: "GP",
-  title: "Full Stack Developer",
-  location: "Argentina",
-  phone: "+54 3402 552647",
-  phoneHref: "tel:+543402552647",
+  title: "Full Stack Engineer",
+  focus: "AI Integrations & MCP",
+  location: "Rosario, Santa Fe, Argentina",
+  email: "guidopastorino0@gmail.com",
+  phone: "+54 9 3402 552647",
+  phoneHref: "tel:+5493402552647",
   github: "https://github.com/guidopastorino",
   linkedin: "https://www.linkedin.com/in/guidopastorino",
   resumeUrl: "/Guido_Pastorino_CV.pdf",
   url: getSiteUrl(),
   ogImage: "/og-image.png",
-  bio: "Full Stack Developer specialized in the Next.js, TypeScript, PostgreSQL, Tailwind CSS, and shadcn/ui ecosystem. I build fast, maintainable products, optimize performance, and ensure reliable releases through testing and CI/CD.",
+  bio: "I build AI-powered B2B products end to end. I connect large language models to real business data through MCP servers, APIs and third-party integrations, and ship the full product around them: PostgreSQL schemas, TypeScript APIs, React interfaces and AWS infrastructure.",
+  description:
+    "Full stack engineer who builds AI-powered B2B products end to end, connecting LLMs to real business data through MCP servers, APIs and integrations.",
 };
 
 export const navLinks = [
@@ -55,51 +59,133 @@ export const activityMonths = [
 
 export const experience = {
   company: "Orexe",
+  href: "https://orexe.io/",
   role: "Full Stack Developer",
   location: "Lima, Perú (Remote)",
   type: "Full-time",
   period: "Sep 2025 – Present",
-  highlights: [
-    "Develop and maintain web applications using Next.js, TypeScript, Tailwind CSS, Angular, and shadcn/ui, building reusable and scalable UI components.",
-    "Led the development of Atlas, a multi-tenant B2B operations portal that delivers DevOps/SecOps/Observability capacity as a subscription service with atomic tasks, role-based workflows, and operational visibility.",
+  summary:
+    "I build the company's two products, MEDA and Atlas, end to end: database design, APIs, UI, integrations, cloud infrastructure and deployments.",
+  products: [
     {
-      before: "Built ",
-      link: { label: "Orexe Atlas", href: "https://atlas.orexe.io/" },
-      after:
-        " with React + Vite, React Query, TypeScript, Tailwind CSS, Hono, PostgreSQL, Drizzle ORM, and Better Auth (email/password, username, and OAuth).",
+      name: "MEDA",
+      href: null,
+      tagline:
+        "Turns a company's scattered data into business context that AI agents can use.",
+      highlights: [
+        "Built an MCP server and REST API that expose a company's unified business context as tools AI agents can call, with Amazon Bedrock for LLM inference.",
+        "Built data connectors for HubSpot, Shopify, Google Drive, Notion, GitHub, ERPs and databases, normalizing each source into one shared data model.",
+        "Run the API serverless on AWS Lambda and the portal on Cloudflare Workers, with all infrastructure defined in Terraform and deployed with GitHub Actions.",
+      ],
+      stack: [
+        "MCP",
+        "Amazon Bedrock",
+        "TypeScript",
+        "Hono",
+        "PostgreSQL",
+        "Drizzle ORM",
+        "React + Vite",
+        "React Query",
+        "React Flow",
+        "Tailwind CSS",
+        "shadcn/ui",
+      ],
+    },
+    {
+      name: "Atlas",
+      href: "https://atlas.orexe.io/",
+      tagline:
+        "Multi-tenant B2B platform that delivers DevOps, SecOps and Observability capacity as a subscription service.",
+      highlights: [
+        "Integrated the platform with the tools clients already use: Jira, Linear, Microsoft Planner and Slack, plus Stripe for subscription billing.",
+        "Built authentication with Better Auth, including passkeys and OAuth 2.0 sign-in with Google, Microsoft, GitHub, Slack and Atlassian.",
+        "Implemented role-based workflows, atomic task tracking and Kanban boards that give clients visibility into their operations.",
+        "Deployed on AWS (ECS, S3, CloudFront) with automated CI/CD pipelines in GitHub Actions.",
+      ],
+      stack: [
+        "TypeScript",
+        "Hono",
+        "PostgreSQL",
+        "Drizzle ORM",
+        "Stripe",
+        "React + Vite",
+        "React Query",
+        "Tailwind CSS",
+        "shadcn/ui",
+      ],
     },
   ],
-  stack: [
-    "Next.js",
-    "React",
-    "TypeScript",
-    "Hono",
-    "PostgreSQL",
-    "Drizzle",
-    "Better Auth",
-  ],
-};
+} as const;
 
 export const skillGroups = [
   {
-    title: "Languages",
-    items: ["TypeScript", "JavaScript", "Python", "HTML", "CSS"],
-  },
-  {
-    title: "AI Tools",
-    items: ["Cursor", "Claude Code", "ChatGPT"],
-  },
-  {
-    title: "Technologies",
+    title: "AI & LLMs",
     items: [
-      "Next.js",
+      "MCP (Model Context Protocol)",
+      "Amazon Bedrock",
+      "AI agent tooling",
+      "LLM integration",
+      "Claude Code",
+      "Cursor",
+    ],
+  },
+  {
+    title: "Languages",
+    items: ["TypeScript", "JavaScript", "Python", "SQL", "HTML", "CSS"],
+  },
+  {
+    title: "Frontend",
+    items: [
       "React",
-      "Node.js",
-      "PostgreSQL",
-      "Docker",
-      "AWS",
+      "Next.js",
+      "Vite",
+      "React Query",
       "Tailwind CSS",
       "shadcn/ui",
+      "React Flow",
+    ],
+  },
+  {
+    title: "Backend & APIs",
+    items: [
+      "Node.js",
+      "Hono",
+      "Express",
+      "REST",
+      "OpenAPI",
+      "Zod",
+      "Better Auth",
+      "OAuth 2.0",
+    ],
+  },
+  {
+    title: "Databases",
+    items: ["PostgreSQL", "MongoDB", "Redis", "Drizzle ORM"],
+  },
+  {
+    title: "Cloud & DevOps",
+    items: [
+      "AWS (ECS, Lambda, S3, CloudFront, Bedrock)",
+      "Cloudflare Workers",
+      "Vercel",
+      "Terraform",
+      "Docker",
+      "GitHub Actions",
+      "CI/CD",
+    ],
+  },
+  {
+    title: "Integrations",
+    items: [
+      "Stripe",
+      "Jira",
+      "Linear",
+      "Slack",
+      "HubSpot",
+      "Shopify",
+      "Notion",
+      "Google Drive",
+      "GitHub",
     ],
   },
 ] as const;

@@ -109,46 +109,32 @@ export function HomePage() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3 pb-5">
-              <ul className="space-y-2.5 text-xs leading-relaxed text-muted-foreground">
-                {experience.highlights.map((item) => {
-                  const key = typeof item === "string" ? item : item.link.href;
-                  return (
-                    <li key={key} className="flex gap-2">
-                      <span className="mt-1.5 size-1 shrink-0 rounded-full bg-foreground/40" />
-                      <span>
-                        {typeof item === "string" ? (
-                          item
-                        ) : (
-                          <>
-                            {item.before}
-                            <TrackedAnchor
-                              href={item.link.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              event="external_link_click"
-                              eventParams={{
-                                link_id: item.link.label,
-                                location: "experience",
-                              }}
-                              className="text-foreground underline-offset-2 transition-colors hover:underline"
-                            >
-                              {item.link.label}
-                            </TrackedAnchor>
-                            {item.after}
-                          </>
-                        )}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-              <div className="flex flex-wrap gap-2 pt-1">
-                {experience.stack.map((tech) => (
-                  <Badge key={tech} variant="outline">
-                    {tech}
-                  </Badge>
-                ))}
-              </div>
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                {experience.summary}
+              </p>
+              {experience.products.map((product) => (
+                <div key={product.name} className="space-y-2">
+                  <p className="text-xs leading-relaxed">
+                    <span className="font-semibold">{product.name}</span>:{" "}
+                    {product.tagline}
+                  </p>
+                  <ul className="space-y-2 text-xs leading-relaxed text-muted-foreground">
+                    {product.highlights.map((item) => (
+                      <li key={item} className="flex gap-2">
+                        <span className="mt-1.5 size-1 shrink-0 rounded-full bg-foreground/40" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {product.stack.map((tech) => (
+                      <Badge key={tech} variant="outline">
+                        {tech}
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </CardContent>
           </Card>
 
