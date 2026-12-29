@@ -228,8 +228,8 @@ export const projects: Project[] = [
     image: {
       src: "/projects/sinapsis.png",
       alt: "Sinapsis home page, with a sample document and an agent answering a customer from it",
-      width: 1600,
-      height: 811,
+      width: 2208,
+      height: 1119,
     },
     liveUrl: "https://sinapsis-ai.vercel.app",
     repoUrl: "https://github.com/guidopastorino/sinapsis",

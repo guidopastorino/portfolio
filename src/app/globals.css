@@ -155,11 +155,40 @@
 
   html {
     @apply font-sans;
-    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 }
 
 @layer utilities {
+  .hero-grid {
+    background-image: radial-gradient(
+      color-mix(in oklch, var(--foreground) 22%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 24px 24px;
+    mask-image: radial-gradient(
+      ellipse 60% 90% at 100% 0%,
+      black,
+      transparent 75%
+    );
+  }
+
+  .flow-pulse {
+    top: 0;
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .flow-pulse {
+      animation: flow-pulse 2.4s ease-in-out infinite;
+    }
+  }
+
   .scrollbar-none {
     scrollbar-width: none;
     -ms-overflow-style: none;
@@ -175,5 +204,21 @@
     scrollbar-width: thin;
     scrollbar-color: color-mix(in oklch, var(--muted-foreground) 45%, transparent)
       transparent;
+  }
+}
+
+@keyframes flow-pulse {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  20%,
+  70% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    top: calc(100% - 6px);
+    opacity: 0;
   }
 }
